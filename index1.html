@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHRIS BOA CONSULT — Mobile Money, SIM &amp; Digital Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#16263E;
+    --ink:#101826;
+    --cream:#F2EFE6;
+    --gold:#C99A3D;
+    --teal:#2C7A6B;
+    --rust:#B5482A;
+    --whatsapp:#2EAD56;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .stripe-bar{
+    height:9px;width:100%;
+    background:repeating-linear-gradient(90deg,
+      var(--indigo) 0 42px,
+      var(--gold) 42px 64px,
+      var(--rust) 64px 86px,
+      var(--teal) 86px 132px,
+      var(--cream) 132px 144px
+    );
+  }
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    font-size:.78rem;
+    opacity:.85;
+    margin:0 0 .9rem;
+  }
+  .eyebrow-dark{color:var(--rust);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    color:var(--cream);
+    padding:clamp(3.2rem,9vw,6rem) clamp(1.25rem,5vw,3rem);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:-2;
+    object-fit:cover;width:100%;height:100%;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(135deg, rgba(22,38,62,.94), rgba(22,38,62,.78) 45%, rgba(44,122,107,.55));
+  }
+  .hero-inner{max-width:740px;margin:0 auto;}
+  .hero-title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(2.1rem,5.6vw,3.6rem);
+    line-height:1.1;
+    margin:0 0 1rem;
+  }
+  .hero-title em{font-style:italic;font-weight:500;color:var(--gold);}
+  .hero-sub{max-width:42ch;font-size:1.02rem;opacity:.9;margin:0 0 2rem;}
+  .hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    padding:.8rem 1.5rem;border-radius:999px;
+    font-family:'Karla',sans-serif;font-weight:600;font-size:.95rem;
+    text-decoration:none;border:2px solid transparent;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .btn-whatsapp{background:var(--whatsapp);color:#fff;}
+  .btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(46,173,86,.32);}
+  .btn-ghost{border-color:rgba(242,239,230,.5);background:transparent;color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--cream);background:rgba(242,239,230,.1);}
+  .btn-call{border-color:var(--indigo);background:transparent;color:var(--indigo);}
+  .btn-call:hover{background:var(--indigo);color:var(--cream);}
+  .btn.small{padding:.55rem .6rem;font-size:.8rem;flex:1;}
+
+  /* ---------- Services ---------- */
+  .catalog{
+    max-width:1100px;margin:0 auto;
+    padding:clamp(2.5rem,6vw,4rem) clamp(1.25rem,5vw,2rem) clamp(4rem,8vw,6rem);
+  }
+  .section-title{
+    font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(1.6rem,3.8vw,2.3rem);margin:0;
+  }
+  .filters{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.6rem 0 2.2rem;}
+  .filter-pill{
+    font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.08em;
+    font-size:.78rem;padding:.5rem 1.1rem;border-radius:999px;
+    border:1px solid rgba(16,24,38,.18);background:transparent;color:var(--ink);
+    cursor:pointer;transition:all .15s ease;
+  }
+  .filter-pill:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .filter-pill:hover{border-color:var(--indigo);}
+  .filter-pill.active{background:var(--indigo);border-color:var(--indigo);color:var(--cream);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.4rem;}
+  .card{
+    background:#fff;border-radius:var(--radius);overflow:hidden;
+    border-top:6px solid var(--indigo);
+    box-shadow:0 1px 3px rgba(16,24,38,.08);
+    display:flex;flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+    animation:fadeUp .5s ease both;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(16,24,38,.16);}
+  .card:nth-child(4n+1){border-top-color:var(--indigo);}
+  .card:nth-child(4n+2){border-top-color:var(--gold);}
+  .card:nth-child(4n+3){border-top-color:var(--teal);}
+  .card:nth-child(4n+4){border-top-color:var(--rust);}
+  .card:nth-child(1){animation-delay:.02s;}
+  .card:nth-child(2){animation-delay:.07s;}
+  .card:nth-child(3){animation-delay:.12s;}
+  .card:nth-child(4){animation-delay:.17s;}
+  .card:nth-child(5){animation-delay:.22s;}
+  .card:nth-child(6){animation-delay:.27s;}
+
+  .card-media{
+    position:relative;
+    aspect-ratio:16/10;
+    overflow:hidden;
+    background:var(--indigo);
+  }
+  .card-media img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .35s ease;
+  }
+  .card:hover .card-media img{transform:scale(1.06);}
+  .card-media::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(22,38,62,.15), rgba(22,38,62,.55));
+    mix-blend-mode:multiply;
+  }
+  .card-tag{
+    position:absolute;top:.6rem;left:.6rem;z-index:2;
+    width:34px;height:34px;border-radius:50%;
+    background:rgba(242,239,230,.92);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.05rem;
+    box-shadow:0 2px 6px rgba(16,24,38,.25);
+  }
+  .card-body{padding:1rem 1.1rem 1.25rem;display:flex;flex-direction:column;gap:.35rem;flex:1;}
+  .card-category{
+    font-family:'Space Mono',monospace;font-size:.66rem;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--teal);margin:0;
+  }
+  .card-name{font-family:'Fraunces',serif;font-weight:600;font-size:1.08rem;margin:0;}
+  .card-desc{font-size:.86rem;opacity:.75;margin:0 0 .2rem;line-height:1.4;}
+  .card-price{
+    font-family:'Space Mono',monospace;font-size:.82rem;
+    display:inline-block;align-self:flex-start;
+    background:var(--cream);border:1px dashed var(--ink);border-radius:6px;
+    padding:.15rem .55rem;margin:.1rem 0 .3rem;
+  }
+  .card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.5rem;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+
+  /* ---------- Footer ---------- */
+  .site-footer{background:var(--indigo);color:var(--cream);padding:3rem 1.5rem 2.5rem;}
+  .footer-inner{max-width:640px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.55rem;}
+  .footer-brand{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:600;margin:0;}
+  .footer-tagline{opacity:.8;font-size:.92rem;margin:0;}
+  .footer-contact{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;margin-top:.6rem;font-size:.92rem;}
+  .footer-contact a{text-decoration:none;border-bottom:1px solid rgba(242,239,230,.4);}
+  .footer-contact a:hover{border-color:var(--cream);}
+  .footer-note{font-family:'Space Mono',monospace;font-size:.68rem;opacity:.55;margin-top:1.1rem;max-width:50ch;}
+</style>
+</head>
+<body>
+
+<div class="stripe-bar" aria-hidden="true"></div>
+
+<header class="hero">
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1726056652605-c4cf751ec0df?w=1600&q=70&auto=format&fit=crop" alt="">
+  <div class="hero-inner">
+    <p class="eyebrow">Mobile Money · SIM · Digital Services</p>
+    <h1 class="hero-title">All your everyday <em>essentials</em>,<br>one trusted agent.</h1>
+    <p class="hero-sub">Agent SIM, Mobile Money, Bundles, EVD SIM and Website Design — message or call to get started, no walk-in needed.</p>
+    <div class="hero-actions">
+      <a class="btn btn-whatsapp" id="heroWhatsapp" href="#" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a class="btn btn-ghost" href="#services">See all services ↓</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="services" class="catalog">
+    <p class="eyebrow eyebrow-dark">What we offer</p>
+    <h2 class="section-title">Our services</h2>
+    <div class="filters" role="tablist" aria-label="Filter by category">
+      <button class="filter-pill active" data-filter="all">All</button>
+      <button class="filter-pill" data-filter="mobile">Mobile &amp; Money</button>
+      <button class="filter-pill" data-filter="digital">Digital</button>
+    </div>
+    <div class="grid" id="serviceGrid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-brand">CHRIS BOA CONSULT</p>
+    <p class="footer-tagline">Reliable mobile money, SIM and digital services — message us anytime.</p>
+    <div class="footer-contact">
+      <a id="footerCall" href="#">📞 Call us</a>
+      <a id="footerWhatsapp" href="#" target="_blank" rel="noopener">🟢 WhatsApp</a>
+      <span>📍 Northern Region, Ghana</span>
+    </div>
+    <p class="footer-note">Starter template — edit WHATSAPP_NUMBER, PHONE_NUMBER and the services list near the top of the script below to make it yours. Photos are free-to-use Unsplash images — replace any "image" link with your own photo URL anytime.</p>
+  </div>
+</footer>
+
+<div class="stripe-bar" aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   EDIT THESE — your real contact numbers for this business
+   WhatsApp number: country code + number, NO + sign, NO spaces
+   Phone number: however you'd dial it, e.g. +233241234567
+   ============================================================ */
+const WHATSAPP_NUMBER = "233000000000";
+const PHONE_NUMBER = "+233000000000";
+
+/* ============================================================
+   EDIT THIS — your services. Add, remove or change any line.
+   category must be: "mobile" or "digital"
+   image: any photo URL. Swap these for your own shop photos anytime.
+   badge: a single emoji shown as a small icon on the photo
+   ============================================================ */
+const services = [
+  { name: "Agent SIM Registration", desc: "New agent SIM lines registered and activated on the spot.", category: "mobile",  badge: "📶", image: "https://images.unsplash.com/photo-1753036051291-cfc20d052c24?w=800&q=75&auto=format&fit=crop" },
+  { name: "Mobile Money Services",  desc: "Cash-in, cash-out, transfers and account support.",         category: "mobile",  badge: "💰", image: "https://images.unsplash.com/photo-1726056652605-c4cf751ec0df?w=800&q=75&auto=format&fit=crop" },
+  { name: "Data & Voice Bundles",   desc: "Affordable bundles across all major networks.",              category: "mobile",  badge: "📱", image: "https://images.unsplash.com/photo-1753036051291-cfc20d052c24?w=800&q=75&auto=format&fit=crop" },
+  { name: "EVD SIM (E-Top Up)",     desc: "Electronic value distribution for airtime agents.",           category: "mobile",  badge: "🔋", image: "https://images.unsplash.com/photo-1726056652605-c4cf751ec0df?w=800&q=75&auto=format&fit=crop" },
+  { name: "Website Design",         desc: "Simple, professional websites built and hosted for you.",     category: "digital", badge: "💻", image: "https://images.unsplash.com/photo-1569748130764-3fed0c102c59?w=800&q=75&auto=format&fit=crop" },
+  { name: "Tech & Account Support", desc: "Help with sign-ups, recovery and general digital support.",   category: "digital", badge: "🛠️", image: "https://images.unsplash.com/photo-1569748130764-3fed0c102c59?w=800&q=75&auto=format&fit=crop" }
+];
+
+function waLink(message){
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+function render(filter){
+  const grid = document.getElementById("serviceGrid");
+  const items = services.filter(s => filter === "all" || s.category === filter);
+  grid.innerHTML = items.map(s => `
+    <article class="card">
+      <div class="card-media">
+        <img src="${s.image}" alt="${s.name}" loading="lazy">
+        <span class="card-tag">${s.badge}</span>
+      </div>
+      <div class="card-body">
+        <p class="card-category">${s.category === "mobile" ? "Mobile & Money" : "Digital"}</p>
+        <h3 class="card-name">${s.name}</h3>
+        <p class="card-desc">${s.desc}</p>
+        <p class="card-price">Contact for pricing</p>
+        <div class="card-actions">
+          <a class="btn btn-whatsapp small" href="${waLink('Hello! I would like to know more about: ' + s.name)}" target="_blank" rel="noopener">Enquire</a>
+          <a class="btn btn-call small" href="tel:${PHONE_NUMBER}">Call</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll(".filter-pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render(btn.dataset.filter);
+  });
+});
+
+document.getElementById("heroWhatsapp").href = waLink("Hello! I'd like to know more about your services.");
+document.getElementById("footerWhatsapp").href = waLink("Hello! I'd like to know more about your services.");
+document.getElementById("footerCall").href = "tel:" + PHONE_NUMBER;
+
+render("all");
+</script>
+
+</body>
+</html>
